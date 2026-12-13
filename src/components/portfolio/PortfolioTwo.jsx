@@ -11,7 +11,7 @@ const tabListContent = [
       {
         img: "/img/portfolio/Port_thumbnail_Buhdi.png",
         title: "Buhdi – Mindful ADHD Support",
-        meta: "Gamifying a to-do list to help people get things done",
+        meta: "Gamifying a to-do list for ADHD",
         portfolioLink: "/case-study/buhdi-app",
       },
       {
@@ -22,14 +22,14 @@ const tabListContent = [
       },
       {
         img: "/img/portfolio/case-study/neptune thumbnail.png",
-        title: "Clinical Screening Feature Design",
-        meta: "Enabling Neurologists to identify advanced therapy candidates faster",
+        title: "Neptune (Orbit Health)",
+        meta: "Parkinson’s screening at a glance",
         portfolioLink: "/case-study/neptune-feature",
       },
       {
         img: "/img/portfolio/Port_thumbnail_orbit.png",
         title: "Orbit Health Website Redesign",
-        meta: "Simplifying journey to the latest Parkinson’s care",
+        meta: "Two user journeys in one website",
         portfolioLink: "/case-study/orbit-website",
       },
 

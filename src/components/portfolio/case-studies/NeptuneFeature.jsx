@@ -1,529 +1,247 @@
 import React, { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
 import Header from "../../header/Header";
 import Footer from "../../footer/Footer";
+import {
+  useCaseStudyMeta,
+  StoryTopNav,
+  StoryFooterNav,
+  StorySnapshot,
+  StoryFigure,
+  StoryLightbox,
+} from "./StoryShared";
+
+const SNAPSHOT_ITEMS = [
+  { label: "Phase", value: "Design, from concept to approved wireframes" },
+  {
+    label: "My part",
+    value:
+      "One of two UX/UI designers, working with a Product Manager and Head of Product",
+  },
+  {
+    label: "Worked with",
+    value: "Product, clinical and technical stakeholders",
+  },
+  { label: "Timeline", value: "Jun to Sep 2024" },
+];
 
 const NeptuneFeature = () => {
-  const [lightboxOpen, setLightboxOpen] = useState(false);
-  const [lightboxImg, setLightboxImg] = useState("");
+  const [lightbox, setLightbox] = useState({ open: false, src: "", alt: "" });
+
+  useCaseStudyMeta({
+    title:
+      "Orbit Health Neptune: Parkinson’s screening at a glance | Kalina Iwaszko",
+    description:
+      "UX/UI designer on Orbit Health’s Neptune clinical screening feature, helping neurologists spot advanced Parkinson’s therapy candidates using the 5-2-1 rule.",
+  });
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
 
-  const handleImageClick = (imgSrc) => {
-    setLightboxImg(imgSrc);
-    setLightboxOpen(true);
-  };
+  const openLightbox = (src, alt) => setLightbox({ open: true, src, alt });
+  const closeLightbox = () => setLightbox({ open: false, src: "", alt: "" });
 
   return (
-    <div className="shane_tm_all_wrap case_study_page">
+    <div className="shane_tm_all_wrap case_study_page case_study_story">
       <Header />
 
-      {/* Hero section */}
-      <div className="shane_tm_hero_case_study" id="home">
-        <div></div>
-        <div className="container">
-          <div>
-            <div className="navigation-wrapper">
-              <Link to="/case-study/lebi-ai" className="back_button">
-                ← PREVIOUS PROJECT
-              </Link>
-              <Link to="/case-study/orbit-website" className="back_button">
-                NEXT PROJECT →
-              </Link>
-            </div>
-          </div>
-          <div className="content">
-            <div
-              className="shane_tm_title"
-              data-aos="fade-up"
-              data-aos-duration="1200"
-            >
-              <div className="subtitle-container">
-                <div className="subtitle-content">
-                  <h1>Fast-Tracking Advanced Parkinson’s Care</h1>
-                </div>
-              </div>
-              <div>
-                {" "}
-                <h4>Clinical Screening Feature Design</h4>
-              </div>
-              <div className="subtitle-container">
-                <div className="subtitle-content">
-                  <h5 style={{ textAlign: "center" }}>
-                    Enabling Neurologists to identify advanced therapy
-                    candidates faster.
-                  </h5>
-                </div>
-              </div>
-            </div>
+      {/* Header */}
+      <header className="story_hero" id="home">
+        <StoryTopNav
+          prevTo="/case-study/lebi-ai"
+          nextTo="/case-study/orbit-website"
+        />
+        <div className="story_column" data-aos="fade-up" data-aos-duration="900">
+          <span className="story_eyebrow">ORBIT HEALTH, NEPTUNE</span>
+          <h1 className="story_title">Parkinson’s screening at a glance</h1>
+          <p className="story_summary">
+            Neurologists have minutes per appointment, and checking whether a
+            patient might need advanced therapy meant digging through months of
+            data. As one of two designers, I helped design a screening feature
+            that shows each patient’s 5-2-1 score in the patient list, with a
+            one-click control to opt patients into symptom evaluation. It was
+            approved for implementation.
+          </p>
+
+          <StorySnapshot
+            items={SNAPSHOT_ITEMS}
+            outcome="Approved by product and clinical stakeholders and ready for implementation. Design phase only; not yet tested with doctors."
+          />
+
+          <div className="story_anchor_row">
+            <a href="#outcome" className="story_jump_link">
+              Jump to outcome
+            </a>
           </div>
         </div>
-      </div>
 
-      <div
-        className="full-image-section"
-        style={{ width: "100%" }}
-        data-aos="fade-up"
-        data-aos-duration="1200"
-      >
-        <div className="container">
-          <div className="content">
-            <div>
-              <img
-                src="/img/portfolio/case-study/neptune_hero.png"
-                style={{ width: "100%" }}
-                alt="Neptune Feature Hero Image"
-              />
-
-              {/* Overview section */}
-              <div className="shane_tm_section">
-                <div className="shane_tm_about">
-                  <div>
-                    <div className="about_inner">
-                      <div className="left">
-                        <div
-                          className="shane_tm_title"
-                          data-aos="fade-up"
-                          data-aos-duration="1200"
-                        >
-                          {" "}
-                          <span>Overview</span>
-                          <p>
-                            Orbit Health’s Neptune software utilizes smartwatch
-                            data to personalize Parkinson’s Disease management.
-                            However, busy neurologists navigating short clinical
-                            consultations struggled to systematically spot when
-                            a patient was transitioning into the advanced stage
-                            of the disease. Company decided to address this by
-                            building a decision-support tool using the so called
-                            "5-2-1 Framework" to streamline manual data
-                            exploration into an efficient screening flow.
-                          </p>
-                        </div>
-                      </div>
-
-                      <div className="right">
-                        <div data-aos="fade-up" data-aos-duration="1200">
-                          <div className="text">
-                            <p>
-                              <strong>Timeline: </strong>
-                              <br />
-                              June 2024 – September 2024
-                            </p>
-
-                            <p>
-                              <strong>Role: </strong> UX/UI Designer
-                            </p>
-
-                            <p>
-                              <strong>Scope:</strong>
-                              <br />
-                              Research, UX/UI Design, data visualization,
-                              clinical workflow optimization
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Case study description section (challenge, etc.) */}
-      <div className="shane_tm_section" id="problem">
-        <div className="shane_tm_about">
-          <div className="container">
-            <div className="about_inner">
-              <div className="left">
-                <div
-                  className="shane_tm_title"
-                  data-aos="fade-up"
-                  data-aos-duration="1200"
-                >
-                  <span>The Challenge</span>
-                  <h3>The Consultation Bottleneck</h3>
-                </div>
-                <div
-                  className="text"
-                  data-aos="fade-up"
-                  data-aos-duration="1200"
-                >
-                  <p>
-                    Neurologists face intense time pressures during patient
-                    appointments. Sifting through months of historical
-                    motor-state timelines to see if a patient met eligibility
-                    standards for advanced clinical procedures was too
-                    labor-intensive, meaning{" "}
-                    <strong>
-                      optimal treatment adjustment windows were frequently
-                      missed.
-                    </strong>
-                  </p>
-                  <p>
-                    To fix this, the product team I was a part of decided to
-                    translate the complex clinical "5-2-1" rule (at least 5
-                    daily medication doses and 2 hours of off-time per day
-                    and/or 1 at least 1 hour of dyskinesia symptoms daily in the
-                    last 90 days) into an instantly scannable metric.
-                    <br />
-                    The design benchmark was to
-                    <strong>
-                      {" "}
-                      minimize cognitive strain so doctors could make accurate
-                      screening determinations in a glance.
-                    </strong>
-                  </p>
-                </div>
-                <div
-                  className="shane_tm_button"
-                  data-aos="fade-up"
-                  data-aos-duration="1200"
-                >
-                  <a
-                    href="#outcome"
-                    style={{
-                      textDecoration: "none",
-                    }}
-                  >
-                    <span className="button-text">Jump to Impact</span>
-                  </a>
-                </div>
-              </div>
-
-              <div className="right">
-                <div data-aos="fade-up" data-aos-duration="1200">
-                  <img
-                    src="/img/portfolio/case-study/neptune_logic.png"
-                    alt="Wireframe"
-                    className="clickable-image"
-                    style={{ width: "100%", cursor: "pointer" }}
-                    onClick={() =>
-                      handleImageClick(
-                        "/img/portfolio/case-study/neptune_logic.png",
-                      )
-                    }
-                  />
-
-                  {/* Add caption */}
-                  {/* <div className="image_caption">
-                    <p>
-                      The original site lacked efficient user flows for both specialists and patients. For example, the site prompted patients to download the app without explaining that a company-verified account is required to sync their data.
-                    </p>
-                  </div> */}
-                </div>
-              </div>
-              {/* End right */}
-            </div>
-          </div>
-          {/* End container */}
-        </div>
-      </div>
-      {/* Design Process Section - Image left, Text right */}
-      <div className="shane_tm_section">
-        <div className="shane_tm_about">
-          <div className="container">
-            <div className="about_inner">
-              <div className="left">
-                <div data-aos="fade-up" data-aos-duration="1200">
-                  <img
-                    src="/img/portfolio/case-study/Neptune_all_screens.png"
-                    alt="Wireframe"
-                    className="clickable-image"
-                    style={{
-                      width: "200%",
-                      height: "200%", // Scale regular height to 100%
-                      maxHeight: "200vh", // Clamp to 100% of viewport height
-                      objectFit: "contain", // Prevent stretching/cropping
-                      cursor: "pointer",
-                    }}
-                    onClick={() =>
-                      handleImageClick(
-                        "/img/portfolio/case-study/Neptune_all_screens.png",
-                      )
-                    }
-                  />
-                  {/* Add caption */}
-                  {/* <div className="image_caption">
-                    <p>
-                      Doctors and patients needed to be guided through user
-                      flows that remove user frictions and lead to conversion. I
-                      moved links to downloading patient's app from Home paged
-                      to Access page so that user is won't get frustrated not
-                      being able to get access to the app without completing
-                      enrollment process.
-                    </p>
-                  </div> */}
-                </div>
-              </div>
-              {/* End left */}
-
-              <div className="right">
-                <div
-                  className="shane_tm_title"
-                  id="solution"
-                  data-aos="fade-up"
-                  data-aos-duration="1200"
-                >
-                  <span>The Solution</span>
-                  <h3>The 5-2-1 Screening Flow</h3>
-                </div>
-                <div
-                  className="text"
-                  data-aos="fade-up"
-                  data-aos-duration="1200"
-                >
-                  <p>
-                    Together with another UX/UI designer and product manager, we
-                    introduced an automated screening pattern directly inside
-                    the digital dashboard, allowing the app to act as an active
-                    assistant during check-ins.
-                  </p>
-                  <p>Key feature implementations included:</p>
-                  <ul className="case-study-list">
-                    <li>
-                      <strong>Instant Status Triggers: </strong>
-                      Color-coded system alerts that visually flag when a
-                      patient reaches the established 5-2-1 threshold
-                      parameters.
-                    </li>
-                    <li>
-                      <strong>Progressive Data Disclosure: </strong>A simplified
-                      overview layer displays high-level trends first, letting
-                      specialists hover or expand fields to explore granular
-                      smartwatch graphs only when clinically necessary.
-                    </li>
-                    <li>
-                      <strong>Frictionless Referral Path: </strong>A contextual
-                      single-click action module built into the screen layout to
-                      instantly trigger advanced therapy application protocols.
-                    </li>
-                    <li>
-                      <strong>Implementation-Minded UI Layouts: </strong>
-                      Optimized components mapped alongside strict front-end
-                      performance practices, guaranteeing fast loading times for
-                      complex metrics inside demanding healthcare screen
-                      systems.
-                    </li>
-                  </ul>
-                </div>
-              </div>
-              {/* End right */}
-            </div>
-          </div>
-          {/* End container */}
-        </div>
-      </div>
-      {/* Visual Design Section - Text left, Image right */}
-      <div className="shane_tm_section">
-        <div className="shane_tm_about">
-          <div className="container">
-            <div className="about_inner">
-              <div className="left">
-                <div
-                  className="shane_tm_title"
-                  data-aos="fade-up"
-                  data-aos-duration="1200"
-                >
-                  <span>Design Benchmarks</span>
-                  <h3>Defining Strategic Success</h3>
-                  <ul className="case-study-list">
-                    <li>
-                      <strong>Primary Objective:</strong> Drastically reduce
-                      critical assessment time during visits. The interface was
-                      engineered to transform tedious historical data review
-                      into a rapid status confirmation loop.
-                    </li>
-                    <li>
-                      <strong>Workflow Engagement:</strong> Successfully move
-                      the platform experience away from manual, secondary tool
-                      tracking into an embedded, high-value clinical companion
-                      doctors trust.
-                    </li>
-                  </ul>
-                </div>
-              </div>
-              {/* End left */}
-
-              <div className="right">
-                <div data-aos="fade-up" data-aos-duration="1200">
-                  <img
-                    src="/img/portfolio/case-study/Neptune_Ideation.png"
-                    alt="Wireframe"
-                    className="clickable-image"
-                    style={{ width: "100%", cursor: "pointer" }}
-                    onClick={() =>
-                      handleImageClick(
-                        "/img/portfolio/case-study/Neptune_Ideation.png",
-                      )
-                    }
-                  />
-                  {/* Add caption */}
-                  {/* <div className="image_caption">
-                    <p>
-                      <strong> Doctor's journey: </strong> Just like the patient
-                      flow, the goal here was to make conversion as simple as
-                      possible. However, healthcare professionals have different
-                      priorities. While patients need to learn the eligibility
-                      and enrollment process, doctors need to see medical proof
-                      and understand how the insurance process works.
-                    </p>
-                  </div> */}
-                </div>
-              </div>
-              {/* End right */}
-            </div>
-          </div>
-          {/* End container */}
-        </div>
-      </div>
-
-      {/* Outcome Section */}
-      <div className="shane_tm_section" id="outcome">
-        <div className="shane_tm_about">
-          <div className="container">
-            <div className="about_inner">
-              <div className="left">
-                <div
-                  className="shane_tm_title"
-                  data-aos="fade-up"
-                  data-aos-duration="1200"
-                >
-                  <span>Outcomes & Strategic Value</span>
-                  <h3>A seamless diagnostic companion</h3>
-                </div>
-                <div
-                  className="text"
-                  data-aos="fade-up"
-                  data-aos-duration="1200"
-                >
-                  <p>
-                    By anchoring product functionality within an
-                    industry-accepted clinical practice rule, the feature safely
-                    removes cognitive steps from medical checkups.
-                  </p>
-                  <p
-                    style={{
-                      marginTop: "18px",
-                    }}
-                  >
-                    <strong>Key Strategic Deliverables:</strong>
-                  </p>
-                  <ul className="case-study-list">
-                    <li>
-                      <strong>Streamlined Clinical Decisions: </strong>{" "}
-                      Specialists evaluate criteria validation instantaneously,
-                      maximizing evaluation accuracy inside narrow schedule
-                      constraints.
-                    </li>
-                    <li>
-                      <strong>Indispensable Application Workflow: </strong>{" "}
-                      Positioning the 5-2-1 metrics naturally within core views
-                      transitioned the platform away from a disconnected logger
-                      toward an intuitive workflow hub.
-                    </li>
-                    <li>
-                      <strong>Product Portfolio Alignment: </strong>{" "}
-                      Successfully lowering time-to-decision bottlenecks helps
-                      drive physician product satisfaction, aligning cleanly
-                      with B2B healthcare market expansion.
-                    </li>
-                  </ul>
-                </div>
-              </div>
-              {/* End left */}
-
-              <div className="right">
-                <div data-aos="fade-up" data-aos-duration="1200">
-                  <div data-aos="fade-up" data-aos-duration="1200">
-                    <img
-                      src="/img/portfolio/case-study/doctor_screen_sm.jpg"
-                      alt="Redesign Pages Comparison"
-                      // className="clickable-image"
-                      style={{
-                        width: "100%",
-                        cursor: "pointer",
-                        marginTop: "4em",
-                      }}
-                      onClick={() =>
-                        handleImageClick(
-                          "/img/portfolio/case-study/doctor_screen_sm.jpg",
-                        )
-                      }
-                    />
-                  </div>
-                  {/* Add caption */}
-                  {/* <div className="image_caption">
-                    <p>
-                      The most important goal of the redesign
-                      was to remove cognitive and emotional obstacles so that
-                      life–changing technology can actually reach the people who
-                      need it.
-                    </p>
-                  </div> */}
-                </div>
-              </div>
-              {/* End right */}
-            </div>
-          </div>
-          {/* End container */}
-        </div>
-      </div>
-
-      {/* Navigation Footer links */}
-      <div className="shane_tm_section">
-        <div className="container">
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "space-between",
-              marginBottom: "40px",
-            }}
-          >
-            <Link to="/#portfolio" className="back_button">
-              ← PORTFOLIO / UX/UI PROJECTS
-            </Link>
-            <Link to="/case-study/motion03" className="back_button">
-              NEXT PROJECT →
-            </Link>
-          </div>
-        </div>
-      </div>
-
-      {/* Lightbox */}
-      {lightboxOpen && (
-        <div
-          className="lightbox"
-          onClick={() => setLightboxOpen(false)}
-          style={{
-            position: "fixed",
-            top: 0,
-            left: 0,
-            right: 0,
-            bottom: 0,
-            background: "rgba(0,0,0,0.85)",
-            zIndex: 9999,
-            width: "100vw",
-            height: "100vh",
-            overflow: "auto",
-            cursor: "zoom-out",
-          }}
-        >
-          <img
-            src={lightboxImg}
-            alt="Wireframe Full"
-            style={{
-              display: "block",
-              margin: "40px auto",
-            }}
+        <div className="story_column" data-aos="fade-up" data-aos-duration="900">
+          <StoryFigure
+            src="/img/portfolio/case-study/neptune_hero.png"
+            alt="Neptune 5-2-1 Assessment dashboard showing the sortable patient list, opt-in status dropdown, and 90-day detailed calendar."
+            caption="The 5-2-1 Assessment tab puts each patient’s likelihood score in the patient list, with opt-in controls and a 90-day breakdown one click away."
+            variant="wide"
+            onOpenLightbox={openLightbox}
+            lazy={false}
           />
         </div>
-      )}
+      </header>
+
+      {/* The problem */}
+      <section className="story_section" id="problem">
+        <div className="story_column" data-aos="fade-up" data-aos-duration="900">
+          <h2 className="story_h2">The problem</h2>
+          <div className="story_body">
+            <p>
+              Doctors know the “5-2-1 rule” (5+ medication doses a day, 2+ hours
+              of “OFF” time, and/or 1+ hour of dyskinesia) as a sign that a
+              patient may need advanced therapy. Checking it meant scrolling
+              through months of smartwatch and diary data in a short
+              appointment, so candidates could be flagged late.
+            </p>
+          </div>
+
+          <StoryFigure
+            src="/img/portfolio/case-study/doctor_screen_sm.jpg"
+            alt="Neurologist reviewing Neptune’s detailed multi-week motor state distribution graph on a desktop monitor."
+            caption="Before 5-2-1 screening, neurologists had to inspect multi-week motor-state charts during short consultations."
+            variant="wide"
+            onOpenLightbox={openLightbox}
+          />
+        </div>
+      </section>
+
+      {/* What I did */}
+      <section className="story_section" id="what-i-did">
+        <div className="story_column" data-aos="fade-up" data-aos-duration="900">
+          <h2 className="story_h2">What I did</h2>
+
+          <div className="story_step">
+            <h3 className="story_h3">
+              Turned a clinical rule into a design brief.
+            </h3>
+            <div className="story_body">
+              <p>
+                I translated a requirements document and a scientific paper into
+                logic the interface could show—covering incomplete smartwatch
+                data, minimum daily wear time, and extended periods with no
+                recordings.
+              </p>
+            </div>
+
+            <StoryFigure
+              src="/img/portfolio/case-study/neptune_logic.png"
+              alt="Diagram connecting feature requirements and a scientific paper on the 5-2-1 criteria to six UX/UI requirements."
+              caption="Mapping clinical feature rules and a scientific paper into concrete UX/UI requirements."
+              variant="wide"
+              onOpenLightbox={openLightbox}
+            />
+          </div>
+
+          <div className="story_step">
+            <h3 className="story_h3">Put the answer in the patient list.</h3>
+            <div className="story_body">
+              <p>
+                Each patient gets a 5-2-1 likelihood score calculated from their
+                last 30 valid days within 90 calendar days, and the list can be
+                sorted by it.
+              </p>
+            </div>
+          </div>
+
+          <div className="story_step">
+            <h3 className="story_h3">Showed how far to trust the number.</h3>
+            <div className="story_body">
+              <p>
+                Valid-data days appear next to the score, and days with missing
+                data or fewer than four hours recorded are excluded and flagged
+                instead of guessed.
+              </p>
+            </div>
+          </div>
+
+          <div className="story_step">
+            <h3 className="story_h3">Kept detail one click away.</h3>
+            <div className="story_body">
+              <p>
+                A 90-day calendar shows which days met the criteria and flags
+                seven consecutive days without data, alongside tooltips
+                explaining the rule.
+              </p>
+            </div>
+          </div>
+
+          <div className="story_step">
+            <h3 className="story_h3">Left the decision with the doctor.</h3>
+            <div className="story_body">
+              <p>
+                Physicians can switch a patient between Under Assessment, Not
+                Qualified, and Not for Assessment—opting patients in or out of
+                the 5-2-1 watch list in one click to trigger or pause symptom
+                evaluation.
+              </p>
+            </div>
+
+            <StoryFigure
+              src="/img/portfolio/case-study/Neptune_all_screens.png"
+              alt="Three Neptune screens: the sortable 5-2-1 patient list, the patient profile opt-in selector, and the 90-day assessment calendar with data alerts."
+              caption="(1) Sortable 5-2-1 patient list, (2) one-click assessment opt-in in the patient profile, and (3) 90-day daily criteria view with data-gap alerts."
+              variant="wide"
+              onOpenLightbox={openLightbox}
+            />
+          </div>
+
+          <div className="story_step">
+            <h3 className="story_h3">How we got there</h3>
+            <div className="story_body">
+              <p>
+                Another designer and I explored concepts together, from a paper
+                sketch to a logic table to an early concept, and refined them in
+                review rounds with product and clinical teams.
+              </p>
+            </div>
+
+            <StoryFigure
+              src="/img/portfolio/case-study/Neptune_Ideation.png"
+              alt="Design progression showing an initial pencil sketch, a feature logic table, and an early patient overview concept."
+              caption="From initial sketch and feature logic table to early concept before aligning on the final dashboard layout."
+              variant="wide"
+              onOpenLightbox={openLightbox}
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Where it ended */}
+      <section className="story_section" id="outcome">
+        <div className="story_column" data-aos="fade-up" data-aos-duration="900">
+          <h2 className="story_h2">Where it ended</h2>
+          <div className="story_body">
+            <p>
+              The design was approved by product and clinical stakeholders and
+              ready for implementation ahead of the trial rollout. Because this
+              project covered the design phase, it had not yet been tested with
+              doctors.
+            </p>
+          </div>
+
+          <p className="story_targets_note">
+            What I’d test next: whether neurologists read the score correctly at
+            a glance, and whether showing valid-data days builds trust in the
+            number.
+          </p>
+        </div>
+      </section>
+
+      <StoryFooterNav nextTo="/case-study/orbit-website" />
+
+      <StoryLightbox
+        open={lightbox.open}
+        src={lightbox.src}
+        alt={lightbox.alt}
+        onClose={closeLightbox}
+      />
+
       <Footer />
     </div>
   );

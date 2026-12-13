@@ -1,710 +1,278 @@
 import React, { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
 import Header from "../../header/Header";
 import Footer from "../../footer/Footer";
+import {
+  useCaseStudyMeta,
+  StoryTopNav,
+  StoryFooterNav,
+  StorySnapshot,
+  StoryVideo,
+  StoryFigure,
+  StoryLightbox,
+} from "./StoryShared";
+
+const SNAPSHOT_ITEMS = [
+  { label: "Phase", value: "Discovery to clickable prototype" },
+  {
+    label: "My part",
+    value: "Sole UX/UI designer, and I also managed the project",
+  },
+  {
+    label: "Worked with",
+    value:
+      "Five stakeholders across commercial, clinical, compliance, and patient services",
+  },
+  { label: "Timeline", value: "Apr to Sep 2024" },
+];
+
+const STAKEHOLDER_ROLES = [
+  "Commercial",
+  "Clinical affairs and compliance",
+  "Doctor-app clinical trial",
+  "Patient services",
+  "Founder’s office",
+];
 
 const MyStoryCaseStudy = () => {
-  const [lightboxOpen, setLightboxOpen] = useState(false);
-  const [lightboxImg, setLightboxImg] = useState("");
+  const [lightbox, setLightbox] = useState({ open: false, src: "", alt: "" });
+
+  useCaseStudyMeta({
+    title:
+      "Orbit Health website redesign: two user journeys in one website | Kalina Iwaszko",
+    description:
+      "Sole UX/UI designer on Orbit Health’s website. I interviewed stakeholders, mapped patient and doctor journeys, and designed a two-path website and prototype.",
+  });
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
 
-  const handleImageClick = (imgSrc) => {
-    setLightboxImg(imgSrc);
-    setLightboxOpen(true);
-  };
+  const openLightbox = (src, alt) => setLightbox({ open: true, src, alt });
+  const closeLightbox = () => setLightbox({ open: false, src: "", alt: "" });
 
   return (
-    <div className="shane_tm_all_wrap case_study_page">
+    <div className="shane_tm_all_wrap case_study_page case_study_story">
       <Header />
 
-      {/* Hero section */}
-      <div className="shane_tm_hero_case_study" id="home">
-        <div></div>
-        <div className="container">
-          <div>
-            <div className="navigation-wrapper">
-              <Link to="/case-study/neptune-feature" className="back_button">
-                ← PREVIOUS PROJECT
-              </Link>
-              <Link to="/case-study/motion03" className="back_button">
-                NEXT PROJECT →
-              </Link>
-            </div>
-          </div>
-          <div className="content">
-            <div
-              className="shane_tm_title"
-              data-aos="fade-up"
-              data-aos-duration="1200"
-            >
-              <div className="subtitle-container">
-                <div className="subtitle-content">
-                  <h1>Simplifying journey to the latest Parkinson’s care</h1>
-                </div>
-              </div>
-              <div>
-                {" "}
-                <h4>Orbit Health Website Redesign</h4>
-              </div>
-              <div className="subtitle-container">
-                <div className="subtitle-content">
-                  <h5>
-                    How I redesigned a website for a digital healthcare startup
-                    to improve understading and adoption of their Parkinson’s
-                    Disease management software.
-                  </h5>
-                </div>
-              </div>
-            </div>
+      {/* Header */}
+      <header className="story_hero" id="home">
+        <StoryTopNav
+          prevTo="/case-study/neptune-feature"
+          nextTo="/case-study/motion03"
+        />
+        <div className="story_column" data-aos="fade-up" data-aos-duration="900">
+          <span className="story_eyebrow">ORBIT HEALTH WEBSITE REDESIGN</span>
+          <h1 className="story_title">Two user journeys in one website</h1>
+          <p className="story_summary">
+            Orbit Health had two apps, one for patients and one for doctors, but
+            its website sent every visitor to the same place, and nobody had
+            defined how either group actually got access. As the sole designer, I
+            ran interviews and a workshop, mapped both journeys, and designed a
+            two-path website and prototype.
+          </p>
+
+          <StorySnapshot
+            items={SNAPSHOT_ITEMS}
+            outcome="Positive CEO feedback on the new structure. Orbit downsized before it was built, and its live site now follows the same patient and professional split."
+          />
+
+          <div className="story_anchor_row">
+            <a href="#outcome" className="story_jump_link">
+              Jump to outcome
+            </a>
           </div>
         </div>
-      </div>
 
-      <div
-        className="full-image-section"
-        style={{ width: "100%" }}
-        data-aos="fade-up"
-        data-aos-duration="1200"
-      >
-        <div className="container">
-          <div className="content">
-            <div>
-              <video
-                src="/img/portfolio/case-study/Orbit_Hero_Animcm.mp4"
-                style={{ width: "100%" }}
-                autoPlay
-                // loop
-                muted
-                playsInline
-                controls
-                controlsList="nodownload"
-                poster="/img/portfolio/case-study/Orbit_Hero_Animcm.mp4"
-              />
-
-              {/* Overview section */}
-              <div className="shane_tm_section">
-                <div className="shane_tm_about">
-                  <div>
-                    <div className="about_inner">
-                      <div className="left">
-                        <div
-                          className="shane_tm_title"
-                          data-aos="fade-up"
-                          data-aos-duration="1200"
-                        >
-                          {" "}
-                          <span>Overview</span>
-                          <p>
-                            Orbit Health is a digital healthcare startup
-                            improving Parkinson’s Disease care through
-                            AI-powered software. Their apps turn patient data
-                            into actionable insights for neurologists and
-                            patients. The company developed medical apps
-                            ("DiGA") that were still going through clinical
-                            trials. Users (both clinicians and people with
-                            Parkinson’s) were needed to join an early access
-                            program for products validation and driving early
-                            adoption.
-                          </p>
-                        </div>
-                      </div>
-
-                      <div className="right">
-                        <div data-aos="fade-up" data-aos-duration="1200">
-                          <div className="text">
-                            <p>
-                              <strong>Timeline: </strong>
-                              <br />
-                              April 2024 – September 2024
-                            </p>
-
-                            <p>
-                              <strong>Role:</strong> <br />
-                              Sole UX/UI designer
-                            </p>
-
-                            <p>
-                              <strong>Scope:</strong>
-                              <br />
-                              UX research, strategy, design & writing, UI
-                              design, prototyping
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Case study description section (challenge, etc.) */}
-      <div className="shane_tm_section" id="problem">
-        <div className="shane_tm_about">
-          <div className="container">
-            <div className="about_inner">
-              <div className="left">
-                <div
-                  className="shane_tm_title"
-                  data-aos="fade-up"
-                  data-aos-duration="1200"
-                >
-                  <span>The Problem</span>
-                  <h3>Low engagement and few sign‑ups via website</h3>
-                </div>
-                <div
-                  className="text"
-                  data-aos="fade-up"
-                  data-aos-duration="1200"
-                >
-                  <p>
-                    The existing website had low engagement and few sign-ups. It
-                    used a one-size-fits-all approach that failed to address the
-                    different needs of patients and healthcare professionals
-                    navigating complex German reimbursement and eligibility
-                    processes. The website needed to be a conversion channel for
-                    both users groups.
-                  </p>
-                </div>
-                <div
-                  className="shane_tm_button"
-                  // style={{ marginTop: "20px" }}
-                  data-aos="fade-up"
-                  data-aos-duration="1200"
-                >
-                  <a
-                    href="#outcome"
-                    style={{
-                      textDecoration: "none",
-                    }}
-                  >
-                    <span className="button-text">Jump to Impact</span>
-                  </a>
-                </div>
-              </div>
-
-              <div className="right">
-                <div data-aos="fade-up" data-aos-duration="1200">
-                  <img
-                    src="/img/portfolio/case-study/Orbit_Old_Flows_cm.png"
-                    alt="Wireframe"
-                    className="clickable-image"
-                    style={{ width: "100%", cursor: "pointer" }}
-                    onClick={() =>
-                      handleImageClick(
-                        "/img/portfolio/case-study/Orbit_Old_Flows_cm.png",
-                      )
-                    }
-                  />
-
-                  {/* Add caption */}
-                  <div className="image_caption">
-                    <p>
-                      The original site lacked efficient user flows for both specialists and patients. For example, the site prompted patients to download the app without explaining that a company-verified account is required to sync their data.
-                    </p>
-                  </div>
-                </div>
-              </div>
-              {/* End right */}
-            </div>
-          </div>
-          {/* End container */}
-        </div>
-      </div>
-      {/* Design Process Section - Image left, Text right */}
-      <div className="shane_tm_section">
-        <div className="shane_tm_about">
-          <div className="container">
-            <div className="about_inner">
-              <div className="left">
-                <div data-aos="fade-up" data-aos-duration="1200">
-                  <img
-                    src="/img/portfolio/case-study/Orbit_New_Flows_cm.png"
-                    alt="Wireframe"
-                    className="clickable-image"
-                    style={{ width: "100%", cursor: "pointer" }}
-                    onClick={() =>
-                      handleImageClick(
-                        "/img/portfolio/case-study/Orbit_New_Flows_cm.png",
-                      )
-                    }
-                  />
-                  {/* Add caption */}
-                  <div className="image_caption">
-                    <p>
-                      Doctors and patients needed to be guided through user
-                      flows that remove user frictions and lead to conversion. I
-                      moved links to downloading patient's app from Home paged
-                      to Access page so that user is won't get frustrated not
-                      being able to get access to the app without completing
-                      enrollment process.
-                    </p>
-                  </div>
-                </div>
-              </div>
-              {/* End left */}
-
-              <div className="right">
-                <div
-                  className="shane_tm_title"
-                  id="solution"
-                  data-aos="fade-up"
-                  data-aos-duration="1200"
-                  n
-                >
-                  <span>The Solution</span>
-                  <h3>A strategic roadmap for clarity and trust </h3>
-                </div>
-                <div
-                  className="text"
-                  data-aos="fade-up"
-                  data-aos-duration="1200"
-                >
-                  <p>
-                    My goal was to stop the "guessing game" for visitors. I
-                    redesigned the website structure to act as a guide, leading
-                    different users down their own specific paths.
-                  </p>
-                  <p>Key design decisions included:</p>
-                  <ul className="case-study-list">
-                    <li>
-                      <strong>A "Fork in the Road" Homepage: </strong>
-                      homepage acts as a routing station. A visitor can quickly
-                      self–identify as either a "Professional" or a "Patient."
-                      Moving users quickly to relevant user flow should reduce
-                      bounce rate.
-                    </li>
-                    <li>
-                      <strong>
-                        Clear, audience‑specific value proposition for each
-                        product:{" "}
-                      </strong>{" "}
-                      demonstrating clinical relevance in terms of insights and
-                      time-optimisation for neurologists and simple explanations
-                      of benefits, eligibility, and funding guidance for
-                      patients.
-                    </li>
-
-                    <li>
-                      <strong>The "How–To" Guide for Funding: </strong>{" "}
-                      dedicated sections to explain the German healthcare
-                      reimbursement process. By breaking down the steps to get
-                      the app covered by insurance, we removed the biggest
-                      conversion obstacle (information gap) for patients and
-                      physicians.
-                    </li>
-                  </ul>
-                </div>
-              </div>
-              {/* End right */}
-            </div>
-          </div>
-          {/* End container */}
-        </div>
-      </div>
-      {/* Visual Design Section - Text left, Image right */}
-      <div className="shane_tm_section">
-        <div className="shane_tm_about">
-          <div className="container">
-            <div className="about_inner">
-              <div className="left">
-                <div
-                  className="shane_tm_title"
-                  data-aos="fade-up"
-                  data-aos-duration="1200"
-                >
-                  <span>Key Performance Indicators</span>
-                  <h3>How I defined success</h3>
-                  <ul className="case-study-list">
-                    <li>
-                      <strong>Primary KPI:</strong> Min.{" "}
-                      <string className="highlight">15%</string>{" "}
-                      <string className="highlight_label">increase</string> in
-                      <string className="highlight_label">
-                        {" "}
-                        demo requests{" "}
-                      </string>
-                      and{" "}
-                      <string className="highlight_label">
-                        eligibility-related contact
-                      </string>{" "}
-                      within 3 months post-launch. This is direct signal that
-                      the website
-                      <strong>
-                        {" "}
-                        drives patients and neurologists toward adoption.
-                      </strong>
-                    </li>
-                    <li>
-                      <strong>Secondary KPI:</strong>{" "}
-                      <string className="highlight_label">
-                        Reduced homepage bounce{" "}
-                      </string>
-                      rate and{" "}
-                      <string className="highlight_label">
-                        increased time on the product pages,
-                      </string>{" "}
-                      benchmarked against current Google Analytics data. This
-                      would signal <strong>increased engagement.</strong>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-              {/* End left */}
-
-              <div className="right">
-                <div data-aos="fade-up" data-aos-duration="1200">
-                  <video
-                    src="/img/portfolio/case-study/HCP_Flow.mp4"
-                    style={{ width: "100%" }}
-                    autoPlay
-                    controlsList="nodownload"
-                    muted
-                    playsInline
-                    controls
-                    poster="/img/portfolio/case-study/HCP_Flow.mp4"
-                  />
-                  {/* Add caption */}
-                  <div className="image_caption">
-                    <p>
-                      <strong> Doctor's journey: </strong> Just like the patient
-                      flow, the goal here was to make conversion as simple as
-                      possible. However, healthcare professionals have different
-                      priorities. While patients need to learn the eligibility
-                      and enrollment process, doctors need to see medical proof
-                      and understand how the insurance process works.
-                    </p>
-                  </div>
-                </div>
-              </div>
-              {/* End right */}
-            </div>
-          </div>
-          {/* End container */}
-        </div>
-      </div>
-      {/* Results Section - Image left, Text right */}
-      {/* <div className="shane_tm_section">
-        <div className="shane_tm_about">
-          <div className="container">
-            <div className="about_inner">
-              <div className="left">
-                <div data-aos="fade-up" data-aos-duration="1200">
-                  <img
-                    src="/img/portfolio/case-study/Orbit_Homepage_comparison_cm.png"
-                    alt="Wireframe"
-                    className="clickable-image"
-                    style={{
-                      width: "100%",
-                      maxHeight: "100vh",
-                      objectFit: "contain",
-                      cursor: "pointer",
-                    }}
-                    onClick={() =>
-                      handleImageClick(
-                        "/img/portfolio/case-study/Orbit_Homepage_comparison_cm.png",
-                      )
-                    }
-                  />
-                  {/* Add caption */}
-                  {/* <div className="image_caption">
-                    <p>
-                      How to design a home page for complex medical products and
-                      two quite different user groups? Existing website lacked
-                      clarity for value proposition and enrollment.
-                    </p>
-                  </div>
-                </div>
-              </div> */}
-              {/* End left */}
-
-              {/* <div className="right">
-                <div
-                  className="shane_tm_title"
-                  data-aos="fade-up"
-                  data-aos-duration="1200"
-                >
-                  <span>Highlights</span>
-                  <h3>
-                    Better usability through clear structure and rich content
-                  </h3>
-                </div>
-                <div
-                  className="text"
-                  data-aos="fade-up"
-                  data-aos-duration="1200"
-                >
-                  <p>
-                    Based on insights from discovery, I defined the UX strategy
-                    for the new site around three principles:
-                  </p>
-
-                  <strong>1. Separate, but connected, journeys:</strong>
-                  <ul className="case-study-list">
-                    <li>
-                      Clear entry points and tailored content for people with
-                      Parkinson’s and for neurologists.
-                    </li>
-                    <li>
-                      Shared sections only where goals overlap (e.g. what is
-                      Orbit, what they do, blog)
-                    </li>
-                  </ul>
-
-                  <strong>2. Anchor UX in real decision points:</strong>
-                  <ul className="case-study-list">
-                    <li>
-                      Structure pages around the exact questions users have at
-                      each step (eligibility, reimbursement, evidence, next
-                      steps).
-                    </li>
-                    <li>
-                      Make it always clear “what to do next” for each audience.
-                    </li>
-                  </ul>
-                  <strong>
-                    For patients, I designed flows and page layouts that:
-                  </strong>
-                  <ul className="case-study-list">
-                    <li>
-                      Explain what solutions do in everyday language and how
-                      they can help in daily life.
-                    </li>
-                    <li>
-                      Show the steps to access the solution in the German
-                      healthcare system.
-                    </li>
-                    <li>
-                      Provide clear calls to action and expectations (talking to
-                      a doctor, collecting necessary information, next steps).
-                    </li>
-                  </ul>
-                  <strong>For neurologists, the UX focuses on:</strong>
-
-                  <ul className="case-study-list">
-                    <li>
-                      Clinical context and how Orbit fits into existing
-                      diagnostic and treatment workflows.
-                    </li>
-                    <li>
-                      Evidence, data visualisations, and key indicators relevant
-                      to clinical decisions.
-                    </li>
-                    <li>
-                      Guidance on reimbursement and integration into practice,
-                      without overwhelming with marketing copy.
-                    </li>
-                  </ul>
-                </div>
-
-                {/* <div
-                  className="shane_tm_button"
-                  data-aos="fade-up"
-                  data-aos-duration="1200"
-                >
-                  <Link to="/#portfolio">View More Projects</Link>
-                </div> */}
-              {/* </div> */}
-              {/* End right */}
-            {/* </div>  */}
-
-            {/* <div
-              className="full-image-section"
-              style={{ width: "100%" }}
-              data-aos="fade-up"
-              data-aos-duration="1200"
-            ></div> */}
-          {/* </div> */}
-          {/* End container */}
-        {/* </div> */}
-      {/* </div> */}
-
-      {/* --- COPY OF SECTION BELOW --- */}
-      <div className="shane_tm_section" id="outcome">
-        <div className="shane_tm_about">
-          <div className="container">
-            <div className="about_inner">
-              <div className="left">
-                <div
-                  className="shane_tm_title"
-                  data-aos="fade-up"
-                  data-aos-duration="1200"
-                >
-                  <span>Impact</span>
-                  <h3>A guess-free blueprint</h3>
-                </div>
-                <div
-                  className="text"
-                  data-aos="fade-up"
-                  data-aos-duration="1200"
-                >
-                  <p>
-                    Since this project focused on the discovery and design
-                    phase, my goal was to give Orbit a rock–solid foundation to
-                    build on. By bringing together the clinical, business, and
-                    regulatory needs into one plan, I created a roadmap that
-                    made the next steps faster and much more certain.
-                  </p>
-                  <p
-                    style={{
-                      marginTop: "18px",
-                    }}
-                  >
-                    <strong>Key Outcomes:</strong>
-                  </p>
-                  <ul className="case-study-list">
-                    <li>
-                      <strong>Shared mental model: </strong> the redesign was
-                      built on researched-based empathy for the users and
-                      business objectives and insights of the company
-                      stakeholders. That faciliated shared understanding of the
-                      website strategy and made later development work faster
-                      and more concrete.
-                    </li>
-
-                    <li>
-                      <strong>Decision‑ready mid‑fidelity prototype: </strong>{" "}
-                      the full‑site mid‑fi wireframes and prototype created a
-                      ready‑to‑use foundation for high‑fidelity visual design,
-                      motion, and future usability testing with patients and
-                      clinicians.
-                    </li>
-                    <li>
-                      <strong>Content structure and recommendations: </strong>I
-                      simplified the content strategy by defining which messages
-                      belonged on the website and which belonged in deeper
-                      medical documents. This cleared up the "what to say where"
-                      confusion that had been slowing the team down.
-                    </li>
-                  </ul>
-                </div>
-              </div>
-              {/* End left */}
-
-              <div className="right">
-                <div data-aos="fade-up" data-aos-duration="1200">
-                  <div data-aos="fade-up" data-aos-duration="1200">
-                    <img
-                    src="/img/portfolio/case-study/websites_comparison_before_after_cm.png"
-                    alt="Redesign Pages Comparison"
-                    className="clickable-image"
-                    style={{
-                      width: "100%",
-                      cursor: "pointer",
-                      marginTop: "4em",
-                    }}
-                    onClick={() =>
-                      handleImageClick(
-                        "/img/portfolio/case-study/websites_comparison_before_after_cm.png",
-                      )
-                    }
-                  />
-                  </div>
-                  {/* Add caption */}
-
-                  <div className="image_caption">
-                    <p>
-                      The most important goal of the redesign
-                      was to remove cognitive and emotional obstacles so that
-                      life–changing technology can actually reach the people who
-                      need it.
-                    </p>
-                  </div>
-                </div>
-              </div>
-              {/* End right */}
-            </div>
-            {/* <div className="container">
-              <div className="content">
-                <div data-aos="fade-up" data-aos-duration="1200">
-                  <img
-                    src="/img/portfolio/case-study/websites_comparison_before_after_cm.png"
-                    alt="Redesign Pages Comparison"
-                    className="clickable-image"
-                    style={{
-                      width: "100%",
-                      cursor: "pointer",
-                      marginTop: "4em",
-                    }}
-                    onClick={() =>
-                      handleImageClick(
-                        "/img/portfolio/case-study/websites_comparison_before_after_cm.png",
-                      )
-                    }
-                  />
-                </div>
-                <div className="right">
-                  <div className="image_caption">
-                    <p>
-                      When dealing with complex products and financial and
-                      regulatory rules, clarity is the best way of converting
-                      website visitors. The most important goal of the redesign
-                      was to remove cognitive and emotional obstacles so that
-                      life–changing technology can actually reach the people who
-                      need it.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div> */}
-          </div>
-          {/* End container */}
-        </div>
-      </div>
-      {/* --- END COPY --- */}
-      <div className="shane_tm_section">
-        <div className="container">
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "space-between",
-              marginBottom: "40px",
-            }}
-          >
-            <Link to="/#portfolio" className="back_button">
-              ← PORTFOLIO / UX/UI PROJECTS
-            </Link>
-            <Link to="/case-study/motion03" className="back_button">
-              NEXT PROJECT →
-            </Link>
-          </div>
-        </div>
-      </div>
-      {/* Lightbox */}
-      {lightboxOpen && (
-        <div
-          className="lightbox"
-          onClick={() => setLightboxOpen(false)}
-          style={{
-            position: "fixed",
-            top: 0,
-            left: 0,
-            right: 0,
-            bottom: 0,
-            background: "rgba(0,0,0,0.85)",
-            zIndex: 9999,
-            width: "100vw",
-            height: "100vh",
-            overflow: "auto", // Enable scrollbars if needed
-            cursor: "zoom-out",
-          }}
-        >
-          <img
-            src={lightboxImg}
-            alt="Wireframe Full"
-            style={{
-              display: "block",
-              margin: "40px auto", // Optional: add some margin from top
-            }}
+        <div className="story_column" data-aos="fade-up" data-aos-duration="900">
+          <StoryVideo
+            src="/img/portfolio/case-study/Orbit_Hero_Animcm.mp4"
+            ariaLabel="Prototype clip of the Orbit Health website redesign"
+            autoPlay
+            loop
+            variant="wide"
           />
         </div>
-      )}
+      </header>
+
+      {/* The problem */}
+      <section className="story_section" id="problem">
+        <div className="story_column" data-aos="fade-up" data-aos-duration="900">
+          <h2 className="story_h2">The problem</h2>
+          <div className="story_body">
+            <p>
+              Most visitors left the homepage quickly. Most traffic came from
+              Google searches to Orbit’s Parkinson’s articles, not from the
+              homepage. The bigger issue was behind the site: the apps were
+              still in clinical trials, there was no agreed way for patients or
+              doctors to get access, and there was no content to explain it.
+            </p>
+          </div>
+
+          <StoryFigure
+            src="/img/portfolio/case-study/Orbit_Old_Flows_cm.png"
+            alt="Old Orbit Health user flow showing the homepage leading directly to an app download."
+            caption="The old site sent patients straight to an app download, but the app can’t be used without a verified account."
+            variant="wide"
+            onOpenLightbox={openLightbox}
+          />
+
+          <div className="story_card">
+            <h3 className="story_card_title">What the old analytics showed</h3>
+            <p>
+              Most traffic came from Google searches to Orbit’s Parkinson’s
+              articles.
+            </p>
+            <p>Visitors who landed on the homepage mostly left quickly.</p>
+          </div>
+        </div>
+      </section>
+
+      {/* What I did */}
+      <section className="story_section" id="what-i-did">
+        <div className="story_column" data-aos="fade-up" data-aos-duration="900">
+          <h2 className="story_h2">What I did</h2>
+
+          <div className="story_step">
+            <h3 className="story_h3">Started with the people who knew most.</h3>
+            <div className="story_body">
+              <p>
+                I interviewed five stakeholders and used analytics from the old
+                site as a baseline. This is where I found that visitors arrived
+                through articles and left from the homepage.
+              </p>
+            </div>
+            <div className="story_chip_block">
+              <ul
+                className="story_chip_list"
+                aria-label="Stakeholder roles interviewed"
+              >
+                {STAKEHOLDER_ROLES.map((role) => (
+                  <li key={role}>{role}</li>
+                ))}
+              </ul>
+              <p className="story_caption">
+                Five interviews, five partial views. Nobody could describe the
+                whole path from visitor to user.
+              </p>
+            </div>
+          </div>
+
+          <div className="story_step">
+            <h3 className="story_h3">
+              Mapped the journeys nobody had written down.
+            </h3>
+            <div className="story_body">
+              <p>
+                I facilitated a Miro workshop with the stakeholders. Doctors
+                needed a demo, a contract with health insurers, and an
+                onboarding call before they could prescribe or be reimbursed.
+                Patients needed a screening call with a Parkinson’s nurse, a
+                prescription from a doctor who had signed that contract, a
+                smartwatch, and their own onboarding call. If a doctor wouldn’t
+                sign, patients could still join a Bring Your Own Device program.
+                Seeing this on one page showed why a “download the app” button
+                was never enough.
+              </p>
+            </div>
+          </div>
+
+          <div className="story_step">
+            <h3 className="story_h3">
+              Designed one form that sorts people into the right journey.
+            </h3>
+            <div className="story_body">
+              <p>
+                The prototype asks who you are first. Patients enter their
+                insurer and learn immediately whether they’re covered or can use
+                the Bring Your Own Device program instead. Doctors choose their
+                role and country, and those outside Germany can still be offered
+                free access as testers. The coverage logic was based on the
+                insurers Orbit was negotiating with, because contracts weren’t
+                signed yet.
+              </p>
+            </div>
+          </div>
+
+          <div className="story_step">
+            <h3 className="story_h3">Split the site into two paths.</h3>
+            <div className="story_body">
+              <p>
+                The homepage lets visitors choose “patient” or “healthcare
+                professional”. Each path has its own questions, and the app
+                download moved to the access page, so patients can’t download an
+                app they can’t use yet.
+              </p>
+            </div>
+
+            <StoryFigure
+              src="/img/portfolio/case-study/Orbit_New_Flows_cm.png"
+              alt="Redesigned user flow of the Orbit Health website with separate paths for people with Parkinson’s and healthcare professionals."
+              caption="The redesigned flow gives patients and healthcare professionals separate paths, each ending in an enrollment form."
+              variant="wide"
+              onOpenLightbox={openLightbox}
+            />
+
+            <StoryVideo
+              src="/img/portfolio/case-study/HCP_Flow.mp4"
+              ariaLabel="Click-through of the Orbit Health prototype"
+              autoPlay={false}
+              loop={false}
+              variant="wide"
+              caption="Click-through of the prototype."
+            />
+          </div>
+
+          <div className="story_step">
+            <h3 className="story_h3">Wrote the content myself.</h3>
+            <div className="story_body">
+              <p>
+                There was no copy to start from, so I wrote it, including a
+                step-by-step guide to insurance coverage, and reviewed it with
+                stakeholders in regular meetings.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Where it ended */}
+      <section className="story_section" id="outcome">
+        <div className="story_column" data-aos="fade-up" data-aos-duration="900">
+          <h2 className="story_h2">Where it ended</h2>
+          <div className="story_body">
+            <p>
+              The CEO’s feedback was that the new structure was clearer and the
+              right direction. The company downsized before the site was built
+              as designed. Orbit’s current site uses the same split between
+              patient and professional paths.
+            </p>
+          </div>
+
+          <StoryFigure
+            src="/img/portfolio/case-study/websites_comparison_before_after_cm.png"
+            alt="Comparison of old Orbit Health pages and redesigned pages side by side."
+            caption="Old pages (red) and redesigned pages (green), side by side."
+            variant="wide"
+            onOpenLightbox={openLightbox}
+          />
+
+          <p className="story_targets_note">
+            Success targets I set, not results: +15% demo requests and
+            eligibility enquiries within three months, lower homepage bounce
+            rate, and longer time on product pages.
+          </p>
+        </div>
+      </section>
+
+      <StoryFooterNav nextTo="/case-study/motion03" />
+
+      <StoryLightbox
+        open={lightbox.open}
+        src={lightbox.src}
+        alt={lightbox.alt}
+        onClose={closeLightbox}
+      />
+
       <Footer />
     </div>
   );
