@@ -63,9 +63,17 @@ const NeptuneFeature = () => {
             approved for implementation.
           </p>
 
-          <StorySnapshot
-            items={SNAPSHOT_ITEMS}
-            outcome="Approved by product and clinical stakeholders and ready for implementation. Design phase only; not yet tested with doctors."
+          <StorySnapshot items={SNAPSHOT_ITEMS} />
+        </div>
+
+        <div className="story_column" data-aos="fade-up" data-aos-duration="900">
+          <StoryFigure
+            src="/img/portfolio/case-study/neptune_hero.png"
+            alt="Neptune 5-2-1 Assessment dashboard showing the sortable patient list, opt-in status dropdown, and 90-day detailed calendar."
+            caption="Approved by product and clinical stakeholders and ready for implementation. Design phase only; not yet tested with doctors."
+            variant="wide"
+            onOpenLightbox={openLightbox}
+            lazy={false}
           />
 
           <div className="story_anchor_row">
@@ -73,17 +81,6 @@ const NeptuneFeature = () => {
               Jump to outcome
             </a>
           </div>
-        </div>
-
-        <div className="story_column" data-aos="fade-up" data-aos-duration="900">
-          <StoryFigure
-            src="/img/portfolio/case-study/neptune_hero.png"
-            alt="Neptune 5-2-1 Assessment dashboard showing the sortable patient list, opt-in status dropdown, and 90-day detailed calendar."
-            caption="The 5-2-1 Assessment tab puts each patient’s likelihood score in the patient list, with opt-in controls and a 90-day breakdown one click away."
-            variant="wide"
-            onOpenLightbox={openLightbox}
-            lazy={false}
-          />
         </div>
       </header>
 

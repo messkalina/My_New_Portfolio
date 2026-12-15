@@ -311,13 +311,28 @@
 
   .story_column {
     width: 100%;
-    max-width: 720px;
+    max-width: 1088px;
     margin: 0 auto;
     padding: 0 24px;
 
     @media (max-width: 600px) {
       padding: 0 18px;
     }
+  }
+
+  .story_title,
+  .story_summary,
+  .story_h2,
+  .story_h3,
+  .story_body,
+  .story_list,
+  .story_card,
+  .story_chip_block,
+  .story_traction_strip,
+  .story_findings_card,
+  .story_quotes,
+  .story_targets_note {
+    max-width: 720px;
   }
 
   .story_hero {
@@ -423,6 +438,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
+    justify-content: center;
     gap: 12px 20px;
     margin-top: 20px;
   }
@@ -524,15 +540,7 @@
     margin: 28px 0 36px;
 
     &--wide {
-      width: min(1040px, calc(100vw - 48px));
-      margin-left: 50%;
-      transform: translateX(-50%);
-
-      @media (max-width: 767px) {
-        width: 100%;
-        margin-left: 0;
-        transform: none;
-      }
+      width: 100%;
     }
 
     &--inline {
