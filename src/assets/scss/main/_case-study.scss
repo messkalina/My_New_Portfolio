@@ -506,6 +506,22 @@
     &:first-of-type {
       margin-top: 16px;
     }
+
+    .story_h3 {
+      position: relative;
+      padding-left: 1.1em;
+
+      &::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0.48em;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background-color: currentColor;
+      }
+    }
   }
 
   .story_h3 {
