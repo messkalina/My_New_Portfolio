@@ -283,6 +283,7 @@
 
 /* Lebi AI page only: center media section titles, captions, and action buttons */
 .lebi_ai_page {
+
   #ads .shane_tm_title,
   .lebi_prototype .shane_tm_title {
     text-align: center;
@@ -482,7 +483,7 @@
       padding: 28px 0;
     }
 
-    & + .story_section {
+    &+.story_section {
       border-top: 1px solid #efedf5;
     }
 
@@ -574,14 +575,14 @@
   .story_media_frame {
     border-radius: 10px;
     overflow: hidden;
-    background: #f7f6fb;
-    border: 1px solid #e6e3f0;
+    background: transparent;
 
     img,
     video {
       display: block;
       width: 100%;
       height: auto;
+      border-radius: 10px;
     }
 
     &.is-clickable {

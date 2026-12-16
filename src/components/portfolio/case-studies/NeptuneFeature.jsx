@@ -48,7 +48,7 @@ const NeptuneFeature = () => {
           nextTo="/case-study/orbit-website"
         />
         <div className="story_column" data-aos="fade-up" data-aos-duration="900">
-          <span className="story_eyebrow">ORBIT HEALTH, NEPTUNE</span>
+          <span className="story_eyebrow">NEPTUNE CLINICIANS PLATFORM</span>
           <h1 className="story_title">Parkinson’s screening at a glance</h1>
           <p className="story_summary">
             Neurologists have minutes per appointment, so patients who might
