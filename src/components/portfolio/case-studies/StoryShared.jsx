@@ -76,6 +76,23 @@ export const StoryFooterNav = ({ nextTo }) => (
   </div>
 );
 
+const ExternalLinkIcon = () => (
+  <svg
+    className="story_external_icon"
+    viewBox="0 0 16 16"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.6"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M6.5 3.5H3.5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-3" />
+    <path d="M9.5 2.5h4v4" />
+    <path d="M13.5 2.5 7 9" />
+  </svg>
+);
+
 export const StorySnapshot = ({ items, outcome }) => (
   <div className="story_snapshot_wrap">
     <dl
@@ -86,7 +103,27 @@ export const StorySnapshot = ({ items, outcome }) => (
       {items.map((item) => (
         <div key={item.label} className="story_snapshot_item">
           <dt>{item.label}</dt>
-          <dd>{item.value}</dd>
+          <dd>
+            <span className="story_snapshot_value">{item.value}</span>
+            {item.href && (
+              <a
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="story_snapshot_link"
+              >
+                <span>{item.linkLabel || item.href}</span>
+                <ExternalLinkIcon />
+              </a>
+            )}
+            {item.tags && item.tags.length > 0 && (
+              <ul className="story_snapshot_tags" aria-label="Project tags">
+                {item.tags.map((tag) => (
+                  <li key={tag}>{tag}</li>
+                ))}
+              </ul>
+            )}
+          </dd>
         </div>
       ))}
     </dl>

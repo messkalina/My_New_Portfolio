@@ -283,6 +283,7 @@
 
 /* Lebi AI page only: center media section titles, captions, and action buttons */
 .lebi_ai_page {
+
   #ads .shane_tm_title,
   .lebi_prototype .shane_tm_title {
     text-align: center;
@@ -383,16 +384,20 @@
   }
 
   .story_snapshot_wrap {
-    border-top: 1px solid #e4e2ec;
-    border-bottom: 1px solid #e4e2ec;
-    padding: 20px 0;
-    margin: 24px 0 24px;
+    background: #f3effd;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 24px 0;
+
+    @media (max-width: 520px) {
+      padding: 14px;
+    }
   }
 
   .story_snapshot_grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 18px 20px;
+    gap: 14px;
     margin: 0;
 
     &--cols-3 {
@@ -409,7 +414,7 @@
 
     @media (max-width: 520px) {
       grid-template-columns: 1fr;
-      gap: 14px;
+      gap: 12px;
 
       &--cols-3 {
         grid-template-columns: 1fr;
@@ -418,32 +423,100 @@
   }
 
   .story_snapshot_item {
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 16px 18px;
+
     dt {
       font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.07em;
       color: #6e41e2;
-      margin: 0 0 4px;
+      margin: 0 0 6px;
     }
 
     dd {
       margin: 0;
       font-size: 0.92rem;
-      line-height: 1.45;
-      color: var(--primary-text, #29272e);
+      line-height: 1.5;
+      color: #5a5863;
+      font-weight: 400;
+    }
+
+    .story_snapshot_value {
+      display: block;
+    }
+
+    .story_snapshot_link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 4px;
+      font-size: 0.86rem;
       font-weight: 500;
+      color: #6e41e2;
+      text-decoration: none;
+
+      .story_external_icon {
+        width: 13px;
+        height: 13px;
+        fill: none;
+        stroke: currentColor;
+        flex-shrink: 0;
+      }
+
+      &:hover,
+      &:focus-visible {
+        text-decoration: underline;
+        outline: none;
+      }
+    }
+
+    .story_snapshot_tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      list-style: none;
+      margin: 12px 0 0;
+      padding: 0;
+
+      li {
+        display: inline-flex;
+        align-items: center;
+        padding: 3px 9px;
+        border-radius: 999px;
+        font-size: 0.74rem;
+        font-weight: 600;
+        line-height: 1.3;
+
+        &:nth-child(3n + 1) {
+          background: #ede9fe;
+          color: #5b21b6;
+        }
+
+        &:nth-child(3n + 2) {
+          background: #e0f2fe;
+          color: #0369a1;
+        }
+
+        &:nth-child(3n + 3) {
+          background: #dcfce7;
+          color: #15803d;
+        }
+      }
     }
   }
 
   .story_outcome_line {
-    margin: 18px 0 0;
-    padding-top: 14px;
-    border-top: 1px dashed #e4e2ec;
-    font-size: 0.98rem;
+    margin: 14px 0 0;
+    padding: 14px 18px;
+    background: #ffffff;
+    border-radius: 8px;
+    font-size: 0.95rem;
     line-height: 1.55;
-    color: var(--primary-text, #29272e);
-    font-weight: 500;
+    color: #5a5863;
+    font-weight: 400;
   }
 
   .story_anchor_row {
@@ -482,7 +555,7 @@
       padding: 28px 0;
     }
 
-    & + .story_section {
+    &+.story_section {
       border-top: 1px solid #efedf5;
     }
 

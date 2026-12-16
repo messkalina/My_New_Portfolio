@@ -11,6 +11,13 @@ import {
 } from "./StoryShared";
 
 const SNAPSHOT_ITEMS = [
+  {
+    label: "Company",
+    value: "Orbit Health GmbH",
+    href: "https://orbit.health/",
+    linkLabel: "orbit.health",
+    tags: ["medical app", "desktop platform", "healthcare"],
+  },
   { label: "Phase", value: "Concept exploration to approved design" },
   {
     label: "My part",
