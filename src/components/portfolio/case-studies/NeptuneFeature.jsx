@@ -16,9 +16,8 @@ const SNAPSHOT_ITEMS = [
     value: "Orbit Health GmbH",
     href: "https://orbit.health/",
     linkLabel: "orbit.health",
-    tags: ["medical app", "desktop platform", "healthcare"],
   },
-  { label: "Phase", value: "Concept exploration to approved design" },
+  { label: "Scope", value: "Concept exploration to approved design" },
   {
     label: "My part",
     value:
@@ -26,6 +25,8 @@ const SNAPSHOT_ITEMS = [
   },
   { label: "Timeline", value: "Jun to Sep 2024" },
 ];
+
+const HERO_TAGS = ["medical app", "desktop platform", "healthcare"];
 
 const NeptuneFeature = () => {
   const [lightbox, setLightbox] = useState({ open: false, src: "", alt: "" });
@@ -56,6 +57,11 @@ const NeptuneFeature = () => {
         />
         <div className="story_column" data-aos="fade-up" data-aos-duration="900">
           <span className="story_eyebrow">NEPTUNE CLINICIANS PLATFORM</span>
+          <ul className="story_hero_tags" aria-label="Project tags">
+            {HERO_TAGS.map((tag) => (
+              <li key={tag}>{tag}</li>
+            ))}
+          </ul>
           <h1 className="story_title">Parkinson’s screening at a glance</h1>
           <p className="story_summary">
             Neurologists have minutes per appointment, so patients who might
