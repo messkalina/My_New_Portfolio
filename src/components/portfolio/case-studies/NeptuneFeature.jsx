@@ -57,11 +57,6 @@ const NeptuneFeature = () => {
         />
         <div className="story_column" data-aos="fade-up" data-aos-duration="900">
           <span className="story_eyebrow">NEPTUNE CLINICIANS PLATFORM</span>
-          <ul className="story_hero_tags" aria-label="Project tags">
-            {HERO_TAGS.map((tag) => (
-              <li key={tag}>{tag}</li>
-            ))}
-          </ul>
           <h1 className="story_title">Parkinson’s screening at a glance</h1>
           <p className="story_summary">
             Neurologists have minutes per appointment, so patients who might
@@ -70,6 +65,11 @@ const NeptuneFeature = () => {
             interface concepts and a 90-day detail view. The senior designer
             made the final call, and the design was approved for implementation.
           </p>
+          <ul className="story_hero_tags" aria-label="Project tags">
+            {HERO_TAGS.map((tag) => (
+              <li key={tag}>{tag}</li>
+            ))}
+          </ul>
 
           <StorySnapshot items={SNAPSHOT_ITEMS} />
         </div>
