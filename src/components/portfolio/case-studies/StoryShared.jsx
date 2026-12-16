@@ -183,8 +183,11 @@ export const StoryFigure = ({
   onOpenLightbox,
   lazy = true,
 }) => {
+  const isFullWidth = variant === "full" || variant === "wide";
+  const canOpenLightbox = Boolean(onOpenLightbox) && !isFullWidth;
+
   const handleKeyDown = (event) => {
-    if (!onOpenLightbox) return;
+    if (!canOpenLightbox) return;
     if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
       onOpenLightbox(src, alt);
@@ -194,12 +197,12 @@ export const StoryFigure = ({
   return (
     <figure className={`story_figure story_figure--${variant}`}>
       <div
-        className={`story_media_frame ${onOpenLightbox ? "is-clickable" : ""}`}
-        onClick={onOpenLightbox ? () => onOpenLightbox(src, alt) : undefined}
-        onKeyDown={onOpenLightbox ? handleKeyDown : undefined}
-        role={onOpenLightbox ? "button" : undefined}
-        tabIndex={onOpenLightbox ? 0 : undefined}
-        aria-label={onOpenLightbox ? `Enlarge image: ${alt}` : undefined}
+        className={`story_media_frame ${canOpenLightbox ? "is-clickable" : ""}`}
+        onClick={canOpenLightbox ? () => onOpenLightbox(src, alt) : undefined}
+        onKeyDown={canOpenLightbox ? handleKeyDown : undefined}
+        role={canOpenLightbox ? "button" : undefined}
+        tabIndex={canOpenLightbox ? 0 : undefined}
+        aria-label={canOpenLightbox ? `Enlarge image: ${alt}` : undefined}
       >
         <img
           src={src}
