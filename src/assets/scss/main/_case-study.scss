@@ -683,8 +683,28 @@
   .story_figure {
     margin: 28px 0 36px;
 
+    &--full,
     &--wide {
-      width: 100%;
+      width: 100vw;
+      margin-left: 50%;
+      transform: translateX(-50%);
+
+      .story_media_frame,
+      .story_media_frame img,
+      .story_media_frame video {
+        border-radius: 0;
+      }
+
+      .story_caption {
+        max-width: 1088px;
+        margin-left: auto;
+        margin-right: auto;
+        padding: 0 24px;
+
+        @media (max-width: 600px) {
+          padding: 0 18px;
+        }
+      }
     }
 
     &--inline {

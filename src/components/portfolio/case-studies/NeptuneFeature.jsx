@@ -79,7 +79,7 @@ const NeptuneFeature = () => {
             src="/img/portfolio/case-study/neptune_hero.png"
             alt="Neptune 5-2-1 Assessment dashboard showing the patient list, assessment status control, and 90-day detail view."
             caption="Approved and scheduled for implementation. Design phase only; it hadn’t been tested with doctors yet."
-            variant="wide"
+            variant="full"
             onOpenLightbox={openLightbox}
             lazy={false}
           />

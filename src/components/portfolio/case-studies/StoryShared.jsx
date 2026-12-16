@@ -136,7 +136,7 @@ export const StoryVideo = ({
   ariaLabel,
   autoPlay = true,
   loop = true,
-  variant = "wide",
+  variant = "full",
   caption,
 }) => {
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
@@ -179,7 +179,7 @@ export const StoryFigure = ({
   src,
   alt,
   caption,
-  variant = "wide",
+  variant = "full",
   onOpenLightbox,
   lazy = true,
 }) => {
