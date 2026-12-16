@@ -78,7 +78,11 @@ export const StoryFooterNav = ({ nextTo }) => (
 
 export const StorySnapshot = ({ items, outcome }) => (
   <div className="story_snapshot_wrap">
-    <dl className="story_snapshot_grid">
+    <dl
+      className={`story_snapshot_grid ${
+        items.length === 3 ? "story_snapshot_grid--cols-3" : ""
+      }`}
+    >
       {items.map((item) => (
         <div key={item.label} className="story_snapshot_item">
           <dt>{item.label}</dt>

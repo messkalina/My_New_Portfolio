@@ -11,15 +11,11 @@ import {
 } from "./StoryShared";
 
 const SNAPSHOT_ITEMS = [
-  { label: "Phase", value: "Design, from concept to approved wireframes" },
+  { label: "Phase", value: "Concept exploration to approved design" },
   {
     label: "My part",
     value:
-      "One of two UX/UI designers, working with a Product Manager and Head of Product",
-  },
-  {
-    label: "Worked with",
-    value: "Product, clinical and technical stakeholders",
+      "One of two UX/UI designers. I designed the concepts and the 90-day calendar view",
   },
   { label: "Timeline", value: "Jun to Sep 2024" },
 ];
@@ -31,7 +27,7 @@ const NeptuneFeature = () => {
     title:
       "Orbit Health Neptune: Parkinson’s screening at a glance | Kalina Iwaszko",
     description:
-      "UX/UI designer on Orbit Health’s Neptune clinical screening feature, helping neurologists spot advanced Parkinson’s therapy candidates using the 5-2-1 rule.",
+      "One of two UX/UI designers on Orbit Health’s Neptune 5-2-1 screening feature. I turned a medical screening rule and a long requirements document into interface concepts and a 90-day detail view.",
   });
 
   useEffect(() => {
@@ -55,12 +51,11 @@ const NeptuneFeature = () => {
           <span className="story_eyebrow">ORBIT HEALTH, NEPTUNE</span>
           <h1 className="story_title">Parkinson’s screening at a glance</h1>
           <p className="story_summary">
-            Neurologists have minutes per appointment, and checking whether a
-            patient might need advanced therapy meant digging through months of
-            data. As one of two designers, I helped design a screening feature
-            that shows each patient’s 5-2-1 score in the patient list, with a
-            one-click control to opt patients into symptom evaluation. It was
-            approved for implementation.
+            Neurologists have minutes per appointment, so patients who might
+            need advanced Parkinson’s treatment were easy to miss. I turned a
+            medical screening rule and a long requirements document into
+            interface concepts and a 90-day detail view. The senior designer
+            made the final call, and the design was approved for implementation.
           </p>
 
           <StorySnapshot items={SNAPSHOT_ITEMS} />
@@ -69,8 +64,8 @@ const NeptuneFeature = () => {
         <div className="story_column" data-aos="fade-up" data-aos-duration="900">
           <StoryFigure
             src="/img/portfolio/case-study/neptune_hero.png"
-            alt="Neptune 5-2-1 Assessment dashboard showing the sortable patient list, opt-in status dropdown, and 90-day detailed calendar."
-            caption="Approved by product and clinical stakeholders and ready for implementation. Design phase only; not yet tested with doctors."
+            alt="Neptune 5-2-1 Assessment dashboard showing the patient list, assessment status control, and 90-day detail view."
+            caption="Approved and scheduled for implementation. Design phase only; it hadn’t been tested with doctors yet."
             variant="wide"
             onOpenLightbox={openLightbox}
             lazy={false}
@@ -84,24 +79,25 @@ const NeptuneFeature = () => {
         </div>
       </header>
 
-      {/* The problem */}
-      <section className="story_section" id="problem">
+      {/* The brief */}
+      <section className="story_section" id="brief">
         <div className="story_column" data-aos="fade-up" data-aos-duration="900">
-          <h2 className="story_h2">The problem</h2>
+          <span className="story_eyebrow">CONTEXT</span>
+          <h2 className="story_h2">The brief</h2>
           <div className="story_body">
             <p>
-              Doctors know the “5-2-1 rule” (5+ medication doses a day, 2+ hours
-              of “OFF” time, and/or 1+ hour of dyskinesia) as a sign that a
-              patient may need advanced therapy. Checking it meant scrolling
-              through months of smartwatch and diary data in a short
-              appointment, so candidates could be flagged late.
+              The 5-2-1 rule flags patients who may need advanced treatment: 5+
+              medication doses a day, plus 2+ hours of “OFF” time or 1+ hour of
+              troublesome dyskinesia. The brief defined how to calculate it,
+              which data counts, and what to do when data is missing. My job was
+              to turn that into something a doctor can read in seconds.
             </p>
           </div>
 
           <StoryFigure
             src="/img/portfolio/case-study/doctor_screen_sm.jpg"
             alt="Neurologist reviewing Neptune’s detailed multi-week motor state distribution graph on a desktop monitor."
-            caption="Before 5-2-1 screening, neurologists had to inspect multi-week motor-state charts during short consultations."
+            caption="Before 5-2-1 screening, neurologists had to inspect multi-week motor-state charts during short appointments."
             variant="wide"
             onOpenLightbox={openLightbox}
           />
@@ -111,97 +107,58 @@ const NeptuneFeature = () => {
       {/* What I did */}
       <section className="story_section" id="what-i-did">
         <div className="story_column" data-aos="fade-up" data-aos-duration="900">
+          <span className="story_eyebrow">PROCESS</span>
           <h2 className="story_h2">What I did</h2>
 
           <div className="story_step">
-            <h3 className="story_h3">
-              Turned a clinical rule into a design brief.
-            </h3>
+            <h3 className="story_h3">Analysed the requirements.</h3>
             <div className="story_body">
               <p>
-                I translated a requirements document and a scientific paper into
-                logic the interface could show—covering incomplete smartwatch
-                data, minimum daily wear time, and extended periods with no
-                recordings.
+                I broke a long brief into rules, edge cases and patient states,
+                so each one had a clear design answer.
               </p>
             </div>
 
             <StoryFigure
               src="/img/portfolio/case-study/neptune_logic.png"
-              alt="Diagram connecting feature requirements and a scientific paper on the 5-2-1 criteria to six UX/UI requirements."
-              caption="Mapping clinical feature rules and a scientific paper into concrete UX/UI requirements."
+              alt="Diagram connecting feature requirements and a scientific paper on the 5-2-1 criteria to UX/UI requirements."
+              caption="From a requirements document to an interface."
               variant="wide"
               onOpenLightbox={openLightbox}
             />
           </div>
 
           <div className="story_step">
-            <h3 className="story_h3">Put the answer in the patient list.</h3>
+            <h3 className="story_h3">Explored three concepts.</h3>
             <div className="story_body">
               <p>
-                Each patient gets a 5-2-1 likelihood score calculated from their
-                last 30 valid days within 90 calendar days, and the list can be
-                sorted by it.
-              </p>
-            </div>
-          </div>
-
-          <div className="story_step">
-            <h3 className="story_h3">Showed how far to trust the number.</h3>
-            <div className="story_body">
-              <p>
-                Valid-data days appear next to the score, and days with missing
-                data or fewer than four hours recorded are excluded and flagged
-                instead of guessed.
-              </p>
-            </div>
-          </div>
-
-          <div className="story_step">
-            <h3 className="story_h3">Kept detail one click away.</h3>
-            <div className="story_body">
-              <p>
-                A 90-day calendar shows which days met the criteria and flags
-                seven consecutive days without data, alongside tooltips
-                explaining the rule.
-              </p>
-            </div>
-          </div>
-
-          <div className="story_step">
-            <h3 className="story_h3">Left the decision with the doctor.</h3>
-            <div className="story_body">
-              <p>
-                Physicians can switch a patient between Under Assessment, Not
-                Qualified, and Not for Assessment—opting patients in or out of
-                the 5-2-1 watch list in one click to trigger or pause symptom
-                evaluation.
-              </p>
-            </div>
-
-            <StoryFigure
-              src="/img/portfolio/case-study/Neptune_all_screens.png"
-              alt="Three Neptune screens: the sortable 5-2-1 patient list, the patient profile opt-in selector, and the 90-day assessment calendar with data alerts."
-              caption="(1) Sortable 5-2-1 patient list, (2) one-click assessment opt-in in the patient profile, and (3) 90-day daily criteria view with data-gap alerts."
-              variant="wide"
-              onOpenLightbox={openLightbox}
-            />
-          </div>
-
-          <div className="story_step">
-            <h3 className="story_h3">How we got there</h3>
-            <div className="story_body">
-              <p>
-                Another designer and I explored concepts together, from a paper
-                sketch to a logic table to an early concept, and refined them in
-                review rounds with product and clinical teams.
+                They ranged from a table of yes/no criteria to one likelihood
+                score per patient in a new tab of the Patient Overview.
               </p>
             </div>
 
             <StoryFigure
               src="/img/portfolio/case-study/Neptune_Ideation.png"
-              alt="Design progression showing an initial pencil sketch, a feature logic table, and an early patient overview concept."
-              caption="From initial sketch and feature logic table to early concept before aligning on the final dashboard layout."
+              alt="Three design explorations moving from an initial sketch and criteria table to an early patient overview concept with a worked example popover."
+              caption="Three concepts, from a table of criteria to one score per patient."
+              variant="wide"
+              onOpenLightbox={openLightbox}
+            />
+          </div>
+
+          <div className="story_step">
+            <h3 className="story_h3">Designed the detail view.</h3>
+            <div className="story_body">
+              <p>
+                A 90-day calendar shows which days met the criteria, so a doctor
+                can check the number behind the score.
+              </p>
+            </div>
+
+            <StoryFigure
+              src="/img/portfolio/case-study/Neptune_all_screens.png"
+              alt="Neptune screens showing the 5-2-1 patient list, patient profile assessment toggle, and 90-day calendar detail view."
+              caption="The detail view I designed: which of the last 90 days met the criteria."
               variant="wide"
               onOpenLightbox={openLightbox}
             />
@@ -212,21 +169,16 @@ const NeptuneFeature = () => {
       {/* Where it ended */}
       <section className="story_section" id="outcome">
         <div className="story_column" data-aos="fade-up" data-aos-duration="900">
+          <span className="story_eyebrow">OUTCOME</span>
           <h2 className="story_h2">Where it ended</h2>
           <div className="story_body">
             <p>
-              The design was approved by product and clinical stakeholders and
-              ready for implementation ahead of the trial rollout. Because this
-              project covered the design phase, it had not yet been tested with
-              doctors.
+              The senior designer made the final design decisions and took parts
+              of my designs into the final version. The design was approved and
+              scheduled for implementation. It hadn’t been tested with doctors
+              yet.
             </p>
           </div>
-
-          <p className="story_targets_note">
-            What I’d test next: whether neurologists read the score correctly at
-            a glance, and whether showing valid-data days builds trust in the
-            number.
-          </p>
         </div>
       </section>
 
