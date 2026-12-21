@@ -52,7 +52,11 @@ const AllRouter = () => {
         <Route
           path="/case-study/neptune-feature"
           element={
-            <ProtectedCaseStudy projectTitle="Clinical Screening Feature Design">
+            <ProtectedCaseStudy
+              projectTitle="Clinical Screening Feature Design"
+              prevTo="/case-study/lebi-ai"
+              nextTo="/case-study/orbit-website"
+            >
               <NeptuneFeature />
             </ProtectedCaseStudy>
           }

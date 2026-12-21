@@ -13,20 +13,29 @@
 .protected_gate_main {
   flex: 1 0 auto;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 132px 0 88px;
+  flex-direction: column;
+  padding: 120px 0 88px;
   background: #fafafa;
 
   @media (max-width: 767px) {
-    padding: 108px 0 64px;
+    padding: 100px 0 64px;
   }
+
+  .container {
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+.protected_top_nav {
+  margin-bottom: 40px;
 }
 
 .protected_gate_card {
   width: 100%;
   max-width: 500px;
-  margin: 0 auto;
+  margin: auto;
   padding: 40px 36px;
   background: #ffffff;
   border: 1px solid #e6e3f0;

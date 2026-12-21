@@ -34,6 +34,8 @@ const ProtectedCaseStudy = ({
   projectTitle = "",
   scope = "shared",
   passwordHash,
+  prevTo,
+  nextTo,
 }) => {
   const [unlocked, setUnlocked] = useState(() => isCaseStudyUnlocked(scope));
   const [password, setPassword] = useState("");
@@ -87,6 +89,25 @@ const ProtectedCaseStudy = ({
 
       <main className="protected_gate_main">
         <div className="container">
+          {(prevTo || nextTo) && (
+            <div className="navigation-wrapper protected_top_nav">
+              {prevTo ? (
+                <Link to={prevTo} className="back_button">
+                  ← PREVIOUS PROJECT
+                </Link>
+              ) : (
+                <span />
+              )}
+              {nextTo ? (
+                <Link to={nextTo} className="back_button">
+                  NEXT PROJECT →
+                </Link>
+              ) : (
+                <span />
+              )}
+            </div>
+          )}
+
           <div className="protected_gate_card">
             <div className="protected_gate_icon_wrap">
               <LockIcon />
