@@ -1,4 +1,4 @@
-import React from "react";
+import React, { lazy } from "react";
 import HomeTwo from "../views/all-home-version/HomeTwo";
 import NotFound from "../views/NotFound";
 import { Routes, Route } from "react-router-dom";
@@ -7,8 +7,8 @@ import { Routes, Route } from "react-router-dom";
 import MyStoryCaseStudy from "../components/portfolio/case-studies/OrbitWebsite";
 import DesignTrendCaseStudy from "../components/portfolio/case-studies/BuhdiApp";
 import AnimationProjectCaseStudy from "../components/portfolio/case-studies/VeterinaryWebsite";
-import NeptuneFeature from "../components/portfolio/case-studies/NeptuneFeature";
 import LebiAICaseStudy from "../components/portfolio/case-studies/LebiAI";
+import ProtectedCaseStudy from "../components/protected/ProtectedCaseStudy";
 
 import Animation01 from "../components/portfolio/case-studies/Animation01";
 import Motion02 from "../components/portfolio/case-studies/motion02";
@@ -18,7 +18,12 @@ import Motion05 from "../components/portfolio/case-studies/motion05";
 import Motion06 from "../components/portfolio/case-studies/motion06";
 import PrivacyPolicy from "../components/PrivacyPolicy";
 import Impressum from "../components/Impressum";
-   import RedirectToCV from "../components/RedirectToCV";
+import RedirectToCV from "../components/RedirectToCV";
+
+// Lazy-loaded so protected case study code is only fetched after unlocking
+const NeptuneFeature = lazy(() =>
+  import("../components/portfolio/case-studies/NeptuneFeature")
+);
 
 const AllRouter = () => {
   return (
@@ -44,7 +49,14 @@ const AllRouter = () => {
           element={<AnimationProjectCaseStudy />}
         />
         <Route path="/case-study/lebi-ai" element={<LebiAICaseStudy />} />
-        <Route path="/case-study/neptune-feature" element={<NeptuneFeature />} />
+        <Route
+          path="/case-study/neptune-feature"
+          element={
+            <ProtectedCaseStudy projectTitle="Clinical Screening Feature Design">
+              <NeptuneFeature />
+            </ProtectedCaseStudy>
+          }
+        />
         <Route path="/case-study/animation01" element={<Animation01 />} />
         <Route path="/case-study/motion02" element={<Motion02 />} />
         <Route path="/case-study/motion03" element={<Motion03 />} />

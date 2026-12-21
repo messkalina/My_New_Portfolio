@@ -1,0 +1,246 @@
+/* ==========================================================================
+   Password-Protected Case Study Gate & Portfolio Card Badge
+   Isolated in its own partial for clean independent merges into main.
+   ========================================================================== */
+
+.protected_case_study_page,
+.protected_loading {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.protected_gate_main {
+  flex: 1 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 132px 0 88px;
+  background: #fafafa;
+
+  @media (max-width: 767px) {
+    padding: 108px 0 64px;
+  }
+}
+
+.protected_gate_card {
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 40px 36px;
+  background: #ffffff;
+  border: 1px solid #e6e3f0;
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(41, 39, 46, 0.06);
+  text-align: center;
+
+  @media (max-width: 600px) {
+    padding: 28px 22px;
+  }
+}
+
+.protected_gate_icon_wrap {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  background: rgba(124, 58, 237, 0.1);
+  color: #6e41e2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  .protected_lock_icon {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+  }
+}
+
+.protected_gate_eyebrow {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: rgba(124, 58, 237, 0.08);
+  color: #6e41e2;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.protected_gate_title {
+  font-size: clamp(1.6rem, 3vw, 2rem);
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--primary-text, #29272e);
+  margin: 0 0 10px;
+  text-align: center;
+}
+
+.protected_gate_description {
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: #5a5863;
+  margin: 0 0 26px;
+}
+
+.protected_gate_form {
+  text-align: left;
+}
+
+.protected_label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--primary-text, #29272e);
+}
+
+.protected_input_wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  input {
+    width: 100%;
+    padding: 12px 68px 12px 14px;
+    font-size: 1rem;
+    font-family: var(--font-main, "Noto Sans", Arial, sans-serif);
+    color: var(--primary-text, #29272e);
+    background: #fafafa;
+    border: 1.5px solid #dcd9e6;
+    border-radius: 6px;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+
+    &:focus {
+      outline: none;
+      border-color: #7c3aed;
+      background: #ffffff;
+    }
+
+    &[aria-invalid="true"] {
+      border-color: #dc2626;
+    }
+  }
+}
+
+.protected_toggle_btn {
+  position: absolute;
+  right: 8px;
+  background: transparent;
+  border: 0;
+  padding: 6px 8px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #6e41e2;
+  cursor: pointer;
+  border-radius: 4px;
+
+  &:hover,
+  &:focus-visible {
+    background: rgba(124, 58, 237, 0.08);
+    outline: none;
+  }
+}
+
+.protected_error {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: #fee2e2;
+  color: #b91c1c;
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.protected_submit_btn {
+  width: 100%;
+  margin-top: 16px;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 6px;
+  background: #7c3aed;
+  color: #ffffff;
+  font-size: 0.98rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: background-color 0.2s ease, opacity 0.2s ease;
+
+  &:hover:not(:disabled),
+  &:focus-visible:not(:disabled) {
+    background: #6d28d9;
+    outline: none;
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+}
+
+.protected_hint_box {
+  margin-top: 22px;
+  padding: 14px 16px;
+  border-radius: 8px;
+  background: #f5f2fd;
+  text-align: left;
+
+  p {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: #4a4852;
+  }
+
+  strong {
+    color: var(--primary-text, #29272e);
+  }
+
+  a {
+    color: #6e41e2;
+    font-weight: 600;
+    text-decoration: underline;
+
+    &:hover,
+    &:focus-visible {
+      color: #5b21b6;
+      outline: none;
+    }
+  }
+}
+
+.protected_gate_footer {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid #efedf5;
+}
+
+/* Subtle badge on protected cards in the Portfolio grid */
+.portfolio_lock_badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(41, 39, 46, 0.84);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  backdrop-filter: blur(4px);
+
+  svg {
+    width: 12px;
+    height: 12px;
+    fill: none;
+    stroke: currentColor;
+  }
+}
