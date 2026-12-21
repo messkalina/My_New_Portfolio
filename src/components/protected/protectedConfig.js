@@ -11,8 +11,8 @@
 
 const STORAGE_KEY_PREFIX = "portfolio_case_study_unlocked_";
 
-// Fallback SHA-256 digest used only when no env var is set ("berlin2026").
-// Override via REACT_APP_CASE_STUDY_PASSWORD or REACT_APP_CASE_STUDY_PASSWORD_HASH.
+// Fallback SHA-256 digest used only when no env var is configured.
+// Override via REACT_APP_CASE_STUDY_PASSWORD_HASH (recommended) or REACT_APP_CASE_STUDY_PASSWORD.
 const FALLBACK_DEV_HASH =
   "58a1df5956ab34758b5a171fdd0f2b9ea66958864a1f68af42358ff118b44c5e";
 
@@ -74,5 +74,5 @@ export async function verifyCaseStudyPassword(input, customHash) {
   if (hashed) {
     return hashed === FALLBACK_DEV_HASH;
   }
-  return candidate === "berlin2026";
+  return false;
 }
